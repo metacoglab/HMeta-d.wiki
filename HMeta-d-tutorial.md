@@ -23,7 +23,7 @@ This pattern of responses corresponds to responding “high confidence, S1” mo
 + responded S2, rating=2 : 27 times
 + responded S2, rating=3 : 89 times
 
-Together these vectors specify the confidence  stimulusresponse matrix that is the basis of the meta-d’ fit, and can be passed directly into Maniscalco & Lau’s fit_meta_d_MLE function to estimate meta-d’ on a subject by subject basis.
+Together these vectors specify the confidence  stimulus x response matrix that is the basis of the meta-d’ fit, and can be passed directly into Maniscalco & Lau’s fit_meta_d_MLE function to estimate meta-d’ on a subject by subject basis.
 
 #Fitting a hierarchical model
 
