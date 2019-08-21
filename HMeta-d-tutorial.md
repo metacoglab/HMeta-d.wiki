@@ -1,9 +1,9 @@
 
-#Welcome to the HMeta-d wiki!
+# Welcome to the HMeta-d wiki!
 
 Fitting of group-level data in the HMeta-d toolbox requires identical data preparation to that required when obtaining single-subject fits using MLE or SSE using Maniscalco & Lau’s MATLAB code (http://www.columbia.edu/~bsm2105/type2sdt/). This page therefore starts with a short tutorial on preparing data for estimating single-subject meta-d’, before explaining how to input data from a group of subjects into the hierarchical model.
 
-#Preparing confidence rating data
+# Preparing confidence rating data
 
 Data from each subject need to be coerced into two vectors, nR_S1 and nR_S2, which contain confidence-rating counts for when the stimulus was S1 and S2, respectively. Each vector has length k*2, where k is the number of ratings available. Confidence counts are entered such that the first entry refers to counts of maximum confidence in an S1 response, and the last entry to maximum confidence in an S2 response. For example, if three levels of confidence rating were available and nR_S1 = [100 50 20 10 5 1], this corresponds to the following rating counts following S1 presentation:
 
@@ -25,7 +25,7 @@ This pattern of responses corresponds to responding “high confidence, S1” mo
 
 Together these vectors specify the confidence  stimulus x response matrix that is the basis of the meta-d’ fit, and can be passed directly into Maniscalco & Lau’s fit_meta_d_MLE function to estimate meta-d’ on a subject by subject basis.
 
-#Fitting a hierarchical model
+# Fitting a hierarchical model
 
 Estimating a group-level model using HMeta-d requires very little extra work. In HMeta-d, the nR_S1 and nR_S2 variables are cell arrays of vectors, with each entry in the cell containing confidence counts for a single subject. For example, to specify the confidence counts following S1 presentation listed above for subject 1, one would enter in MATLAB:
 
@@ -47,7 +47,7 @@ An important step in model fitting is checking that the MCMC chains have converg
 
 As well as obtaining an estimate for group-level meta-d’/d’, we are often interested in our certainty in this parameter value. This can be estimated by computing the 95% high-density interval (HDI) from the posterior samples (Kruschke, 2014). The helper function calc_HDI takes as input a vector of samples and returns the 95% HDI:
 
-    calc_HDI(exp(fit.mcmc.samples.mu_logMratio(:))
+    calc_HDI(exp(fit.mcmc.samples.mu_logMratio(:)))
 
 The colon in the brackets selects all samples in the array regardless of its chain of origin. As HMeta-d uses Bayesian estimation it is straightforward to use the group-level posterior density for hypothesis testing. For instance, if the question is whether one group of subjects has greater metacognitive efficiency than a second group, we can ask whether the HDI of the difference overlaps with zero. However, note that it is incorrect to use the subject-level parameters estimated as part of the hierarchical model in a frequentist test (e.g. a t-test); this violates the independence assumption.
 
